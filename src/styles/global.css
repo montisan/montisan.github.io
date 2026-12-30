@@ -587,6 +587,9 @@ main {
 .post-cover img {
   display: block;
   width: 100%;
+  max-height: 560px;
+  object-fit: cover;
+  object-position: center 30%;
 }
 
 .post-layout {
