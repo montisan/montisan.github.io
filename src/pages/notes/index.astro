@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NoteList from '../../components/NoteList.astro';
+import { visibleNotes } from '../../lib/utils';
+
+const notes = visibleNotes(await getCollection('notes'));
+---
+
+<BaseLayout title="短记" description="简短记录、随手感想与生活片段。">
+  <div class="container" data-pagefind-body>
+    <header class="page-header">
+      <h1 class="page-title">短记</h1>
+      <p class="page-desc">零碎的念头、看到的句子、生活里的小事，共 {notes.length} 条。</p>
+    </header>
+
+    {
+      notes.length > 0 ? (
+        <NoteList notes={notes} />
+      ) : (
+        <p class="empty">还没有短记。</p>
+      )
+    }
+  </div>
+</BaseLayout>

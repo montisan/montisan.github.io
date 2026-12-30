@@ -1,0 +1,35 @@
+---
+import FormattedDate from './FormattedDate.astro';
+import { postPath, readingTime, tagPath, type Post } from '../lib/utils';
+
+interface Props {
+  post: Post;
+  showTags?: boolean;
+}
+
+const { post, showTags = true } = Astro.props;
+const minutes = readingTime(post.body);
+---
+
+<article class="post-card">
+  <a href={postPath(post)}>
+    <div class="post-card-meta">
+      <FormattedDate date={post.data.pubDate} />
+      <span>{minutes} 分钟读完</span>
+      {post.data.draft && <span>草稿</span>}
+    </div>
+    <h2 class="post-card-title">{post.data.title}</h2>
+    {post.data.description && <p class="post-card-desc">{post.data.description}</p>}
+  </a>
+  {
+    showTags && post.data.tags.length > 0 && (
+      <div class="tag-row">
+        {post.data.tags.map((tag) => (
+          <a class="tag" href={tagPath(tag)}>
+            # {tag}
+          </a>
+        ))}
+      </div>
+    )
+  }
+</article>

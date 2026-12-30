@@ -1,0 +1,50 @@
+---
+import { render } from 'astro:content';
+import FormattedDate from './FormattedDate.astro';
+import { tagPath, type Note } from '../lib/utils';
+
+interface Props {
+  notes: Note[];
+  showTags?: boolean;
+}
+
+const { notes, showTags = true } = Astro.props;
+
+const items = await Promise.all(
+  notes.map(async (note) => {
+    const { Content } = await render(note);
+    return { note, Content };
+  }),
+);
+---
+
+<ol class="notes-timeline">
+  {
+    items.map(({ note, Content }) => (
+      <li class="note-item" id={note.id}>
+        <span class="note-dot" aria-hidden="true" />
+        <div class="note-meta">
+          <FormattedDate date={note.data.date} />
+          {note.data.location && <span class="note-location">· {note.data.location}</span>}
+          {note.data.mood && <span class="note-location">· {note.data.mood}</span>}
+          {note.data.draft && <span>· 草稿</span>}
+          <a class="note-anchor" href={`#${note.id}`} aria-label="这条短记的链接">
+            #
+          </a>
+        </div>
+        <div class="note-body">
+          <Content />
+        </div>
+        {showTags && note.data.tags.length > 0 && (
+          <div class="tag-row">
+            {note.data.tags.map((tag) => (
+              <a class="tag" href={tagPath(tag)}>
+                # {tag}
+              </a>
+            ))}
+          </div>
+        )}
+      </li>
+    ))
+  }
+</ol>

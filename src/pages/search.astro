@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="搜索" description="搜索站内的文章与短记。" noindex>
+  <Fragment slot="head">
+    <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+  </Fragment>
+
+  <div class="container">
+    <header class="page-header">
+      <h1 class="page-title">搜索</h1>
+      <p class="page-desc">在全站文章与短记中查找内容。</p>
+    </header>
+
+    <div class="search-root" id="search"></div>
+    <p class="search-hint" id="search-hint">输入关键词开始搜索，索引在构建站点时自动生成。</p>
+  </div>
+</BaseLayout>
+
+<script is:inline src="/pagefind/pagefind-ui.js"></script>
+<script is:inline>
+  window.addEventListener('DOMContentLoaded', function () {
+    var root = document.getElementById('search');
+    var hint = document.getElementById('search-hint');
+    if (window.PagefindUI && root) {
+      new window.PagefindUI({
+        element: '#search',
+        showSubResults: true,
+        showImages: false,
+        resetStyles: false,
+        translations: {
+          zero_matches: '没有找到相关内容',
+          clear_search: '清除',
+          load_more: '加载更多',
+          search_label: '搜索',
+          filters_label: '筛选',
+          result_selected: '已选中',
+          results: '条结果',
+          show_all: '显示全部',
+          show_all_results: '显示全部结果',
+          show_only_images: '仅图片',
+          show_only_notes: '仅短记',
+          show_only_posts: '仅文章',
+        },
+      });
+      hint.style.display = 'none';
+    } else {
+      hint.textContent = '搜索功能需要先构建站点：运行 npm run build 后预览（npm run preview）即可使用。';
+    }
+  });
+</script>

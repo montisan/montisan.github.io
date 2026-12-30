@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://montisan.com/sitemap-index.xml

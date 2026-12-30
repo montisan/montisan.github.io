@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config';
+---
+
+<BaseLayout title="关于" description={`关于 ${SITE.title} 与作者。`}>
+  <div class="container" data-pagefind-body>
+    <header class="page-header">
+      <h1 class="page-title">关于</h1>
+    </header>
+
+    <div class="prose about-prose">
+      <p>
+        你好，我是 {SITE.author}。这里是我的个人博客，用来存放长一点的思考，也收集短一点的日常。
+      </p>
+      <p>
+        长文放在<a href="/posts/">文章</a>里，适合慢慢写完一个完整的话题；短记放在<a href="/notes/">短记</a>里，
+        一两句话、一张图，想到什么就记下来。
+      </p>
+      <p>
+        这个站点使用 <a href="https://astro.build" target="_blank" rel="noopener">Astro</a> 构建，
+        托管在 GitHub Pages 上，源码可以在 GitHub 找到。
+      </p>
+      <hr />
+      <ul>
+        <li>邮箱：<a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+        <li>GitHub：<a href="https://github.com/montisan" target="_blank" rel="noopener">@montisan</a></li>
+        <li>订阅：<a href="/rss.xml">RSS</a></li>
+      </ul>
+    </div>
+  </div>
+</BaseLayout>

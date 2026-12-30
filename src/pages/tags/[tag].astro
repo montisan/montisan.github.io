@@ -1,0 +1,72 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import NoteList from '../../components/NoteList.astro';
+import {
+  collectTags,
+  visibleNotes,
+  visiblePosts,
+  type Note,
+  type Post,
+} from '../../lib/utils';
+
+export async function getStaticPaths() {
+  const posts = visiblePosts(await getCollection('posts'));
+  const notes = visibleNotes(await getCollection('notes'));
+  const tags = collectTags(posts, notes);
+
+  return tags.map((tag) => ({
+    params: { tag },
+    props: {
+      tag,
+      posts: posts.filter((post) => post.data.tags.includes(tag)),
+      notes: notes.filter((note) => note.data.tags.includes(tag)),
+    },
+  }));
+}
+
+interface Props {
+  tag: string;
+  posts: Post[];
+  notes: Note[];
+}
+
+const { tag, posts, notes } = Astro.props;
+---
+
+<BaseLayout title={`# ${tag}`} description={`带有「${tag}」标签的文章与短记。`}>
+  <div class="container">
+    <header class="page-header">
+      <p class="page-desc"><a href="/tags/">← 全部标签</a></p>
+      <h1 class="page-title"># {tag}</h1>
+      <p class="page-desc">共 {posts.length} 篇文章，{notes.length} 条短记。</p>
+    </header>
+
+    {
+      posts.length > 0 && (
+        <section class="section">
+          <div class="section-head">
+            <h2 class="section-title">文章</h2>
+          </div>
+          <div class="post-list">
+            {posts.map((post) => (
+              <PostCard post={post} showTags={false} />
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    {
+      notes.length > 0 && (
+        <section class="section">
+          <div class="section-head">
+            <h2 class="section-title">短记</h2>
+          </div>
+          <NoteList notes={notes} showTags={false} />
+        </section>
+      )
+    }
+  </div>
+</BaseLayout>
