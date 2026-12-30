@@ -86,17 +86,17 @@ draft: true
 
 ## 部署到 GitHub Pages
 
-1. 在 GitHub 新建 public 仓库 `montisan/montisan.github.io`。
-2. 将本目录推送到该仓库的 `main` 分支。
+博客代码推送到已有仓库 `montisan/montisan.github.io` 的 `main` 分支。
 
-   ```bash
-   git remote add origin https://github.com/montisan/montisan.github.io.git
-   git push -u origin main
-   ```
+1. 打开仓库 Settings → Pages，**Build and deployment → Source** 选择 **GitHub Actions**。
+2. 等待 Actions 中的 `Deploy to GitHub Pages` 运行完成（首次切换 Source 后需要重新运行一次工作流）。
+3. 在 Pages 设置中确认 Custom domain 为 `montisan.com`（仓库内已有 `public/CNAME`），并勾选 **Enforce HTTPS**。
+4. 建议同时到 Settings → General → Default branch 把默认分支改为 `main`。
 
-3. 打开仓库 Settings → Pages，**Build and deployment → Source** 选择 **GitHub Actions**。
-4. 等待 Actions 中的 `Deploy to GitHub Pages` 运行完成。
-5. 在 Pages 设置中确认 Custom domain 为 `montisan.com`（仓库内已有 `public/CNAME`），并勾选 **Enforce HTTPS**。
+### 旧版文章
+
+仓库原先 `master` 分支上的 8 篇 Jekyll 旧文已迁移到 `src/content/posts/`，图片已下载到 `src/assets/legacy/`，
+旧链接（`/2016/<slug>/`）已通过 `astro.config.mjs` 的 `redirects` 重定向到 `/posts/<slug>/`。
 
 ### DNS 配置（在域名服务商处）
 
