@@ -21,8 +21,8 @@ export const SITE = {
  * https://giscus.app
  */
 export const GISCUS = {
-  repo: '', // 例如 'montisan/montisan.github.io'
-  repoId: '',
+  repo: 'montisan/montisan.github.io', // 例如 'montisan/montisan.github.io'
+  repoId: 'MDEwOlJlcG9zaXRvcnk3MTI0NTM0Mg==',
   category: 'Announcements',
-  categoryId: '',
+  categoryId: 'DIC_kwDOBD8eHs4DOu31',
 };
